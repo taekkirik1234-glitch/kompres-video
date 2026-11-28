@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kompres Video WA</title>
+<meta name="description" content="Kecilkan video jadi di bawah 10 MB untuk story WhatsApp, diproses langsung di perangkatmu.">
+<meta name="theme-color" content="#1f9d63">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kompres WA">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Kompres Video</h1>
+    <p class="sub">Kecilkan video jadi di bawah 10 MB untuk story WhatsApp. Resolusi tidak diturunkan. Video diproses di perangkatmu dan tidak dikirim ke mana-mana.</p>
+  </header>
+
+  <section class="card">
+    <label class="drop" id="drop" for="file">
+      <span class="big">Pilih video</span>
+      <span class="small" id="fname">atau seret file ke sini</span>
+    </label>
+    <input id="file" type="file" accept="video/*" hidden>
+    <p class="info" id="info" hidden></p>
+
+    <details class="settings">
+      <summary>Pengaturan (boleh dilewati)</summary>
+      <div class="row">
+        <label for="target">Batas ukuran (MB)</label>
+        <input id="target" type="number" inputmode="decimal" min="1" max="9.9" step="0.1" value="9.5">
+      </div>
+      <div class="row">
+        <label for="maxsec">Potong maksimal detik <small>(0 = tidak dipotong)</small></label>
+        <input id="maxsec" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="go" class="primary" disabled>Kompres</button>
+      <button id="cancel" class="ghost" hidden>Batal</button>
+    </div>
+  </section>
+
+  <section class="card" id="prog" hidden aria-live="polite">
+    <p id="step" class="step">Menyiapkan…</p>
+    <div class="track"><div id="bar" class="bar"></div></div>
+    <p class="warn" id="warn">Jangan tutup atau pindah dari halaman ini sampai selesai.</p>
+    <pre id="log" class="log"></pre>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <p id="resultInfo" class="ok"></p>
+    <video id="preview" controls playsinline preload="metadata"></video>
+    <div class="actions">
+      <button id="share" class="primary" hidden>Bagikan (WhatsApp, dll)</button>
+      <a id="save" class="btn" download>Simpan ke perangkat</a>
+    </div>
+  </section>
+
+  <section class="card note">
+    <button id="install" class="ghost" hidden>Pasang sebagai aplikasi</button>
+    <details>
+      <summary>Cara pasang di layar utama HP</summary>
+      <p><b>Android (Chrome):</b> menu ⋮ lalu pilih <i>Pasang aplikasi</i> atau <i>Tambahkan ke layar utama</i>.</p>
+      <p><b>iPhone (Safari):</b> tombol Bagikan lalu pilih <i>Tambah ke Layar Utama</i>.</p>
+    </details>
+    <p class="small">Pertama kali dibuka, mesin kompres (±10 MB) diunduh sekali lalu tersimpan di perangkat, jadi berikutnya lebih cepat dan bisa dipakai tanpa internet.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
